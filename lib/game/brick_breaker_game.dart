@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flame/game.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
+import 'package:flame/collisions.dart';
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/game/components/ball.dart';
 import 'package:brick_breaker/game/components/brick.dart';
@@ -43,7 +44,7 @@ class BrickBreakerGame extends FlameGame with HasCollisionDetection, TapDetector
 
   void loadLevel(LevelData level) {
     final brickWidth = size.x / level.columns;
-    final brickHeight = 30.0;
+    const brickHeight = 30.0;
     final startY = size.y * 0.1; // Top 10% padding
 
     for (int i = 0; i < level.grid.length; i++) {
