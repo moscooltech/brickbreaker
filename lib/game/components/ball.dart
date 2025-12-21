@@ -7,7 +7,7 @@ import 'package:brick_breaker/game/components/brick.dart';
 import 'package:brick_breaker/utils/audio_manager.dart';
 import 'package:brick_breaker/utils/assets.dart';
 
-class Ball extends CircleComponent with CollisionCallbacks, HasGameRef<BrickBreakerGame> {
+class Ball extends CircleComponent with CollisionCallbacks, HasGameReference<BrickBreakerGame> {
   Vector2 velocity;
   final double speed;
 
@@ -37,18 +37,18 @@ class Ball extends CircleComponent with CollisionCallbacks, HasGameRef<BrickBrea
     if (position.x < radius) {
       velocity.x = -velocity.x;
       position.x = radius;
-    } else if (position.x > gameRef.size.x - radius) {
+    } else if (position.x > game.size.x - radius) {
       velocity.x = -velocity.x;
-      position.x = gameRef.size.x - radius;
+      position.x = game.size.x - radius;
     }
 
     if (position.y < radius) {
       velocity.y = -velocity.y;
       position.y = radius;
-    } else if (position.y > gameRef.size.y) {
+    } else if (position.y > game.size.y) {
       // Ball lost
       removeFromParent();
-      gameRef.loseLife();
+      game.loseLife();
     }
   }
 

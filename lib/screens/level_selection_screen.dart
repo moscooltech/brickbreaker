@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/models/level_data.dart';
 import 'package:brick_breaker/screens/game_screen.dart';
-import 'package:brick_breaker/utils/assets.dart';
+
 
 class LevelSelectionScreen extends StatelessWidget {
   const LevelSelectionScreen({super.key});

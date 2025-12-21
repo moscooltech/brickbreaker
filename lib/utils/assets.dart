@@ -1,6 +1,5 @@
 class Assets {
   static const String _images = 'assets/images';
-  static const String _audio = 'assets/audio';
 
   // Images
   static const String background = '$_images/background.png';

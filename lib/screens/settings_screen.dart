@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/utils/audio_manager.dart';
-import 'package:brick_breaker/utils/assets.dart';
+
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

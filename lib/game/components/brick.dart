@@ -7,7 +7,7 @@ import 'package:brick_breaker/utils/assets.dart';
 
 enum BrickType { normal, strong, indestructible, explosive }
 
-class Brick extends PositionComponent with CollisionCallbacks, HasGameRef<BrickBreakerGame> {
+class Brick extends PositionComponent with CollisionCallbacks, HasGameReference<BrickBreakerGame> {
   final BrickType type;
   int hitPoints;
   
@@ -60,12 +60,12 @@ class Brick extends PositionComponent with CollisionCallbacks, HasGameRef<BrickB
     if (hitPoints <= 0) {
       removeFromParent();
       AudioManager().playSound(Assets.breakBrick);
-      gameRef.addScore(100);
-      gameRef.checkLevelCompletion();
+      game.addScore(100);
+      game.checkLevelCompletion();
       
       // 20% chance to drop powerup
-      if (gameRef.random.nextDouble() < 0.2) {
-        gameRef.spawnPowerUp(position);
+      if (game.random.nextDouble() < 0.2) {
+        game.spawnPowerUp(position);
       }
     }
   }

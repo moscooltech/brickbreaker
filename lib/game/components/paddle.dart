@@ -3,9 +3,8 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/game/brick_breaker_game.dart';
-import 'package:brick_breaker/utils/assets.dart';
 
-class Paddle extends PositionComponent with DragCallbacks, HasGameRef<BrickBreakerGame>, CollisionCallbacks {
+class Paddle extends PositionComponent with DragCallbacks, HasGameReference<BrickBreakerGame>, CollisionCallbacks {
   late final RectangleHitbox hitbox;
   
   Paddle({required Vector2 position}) : super(
@@ -17,11 +16,6 @@ class Paddle extends PositionComponent with DragCallbacks, HasGameRef<BrickBreak
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    
-    // Visual representation (using a simple rect for now, can be replaced with sprite)
-    // We will use a Paint for the paddle
-    final paint = Paint()..color = const Color(0xFFE94560);
-    
     add(RectangleHitbox());
   }
 
@@ -42,6 +36,6 @@ class Paddle extends PositionComponent with DragCallbacks, HasGameRef<BrickBreak
     // Clamp to screen bounds
     // Assuming game width is fixed or we use gameRef.size
     final halfWidth = size.x / 2;
-    position.x = position.x.clamp(halfWidth, gameRef.size.x - halfWidth);
+    position.x = position.x.clamp(halfWidth, game.size.x - halfWidth);
   }
 }

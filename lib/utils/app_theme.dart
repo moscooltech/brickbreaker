@@ -11,7 +11,6 @@ class AppTheme {
       primary: Color(0xFFE94560),
       secondary: Color(0xFF0F3460),
       surface: Color(0xFF16213E),
-      background: Color(0xFF1A1A2E),
     ),
     textTheme: GoogleFonts.pressStart2pTextTheme(ThemeData.dark().textTheme),
     elevatedButtonTheme: ElevatedButtonThemeData(

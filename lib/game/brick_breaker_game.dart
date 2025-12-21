@@ -10,7 +10,7 @@ import 'package:brick_breaker/models/level_data.dart';
 import 'package:brick_breaker/game/components/power_up.dart';
 import 'dart:math';
 
-class BrickBreakerGame extends FlameGame with HasCollisionDetection, HasKeyboardHandlerComponents, TapDetector {
+class BrickBreakerGame extends FlameGame with HasCollisionDetection, TapDetector {
   final LevelData level;
   
   BrickBreakerGame({required this.level});

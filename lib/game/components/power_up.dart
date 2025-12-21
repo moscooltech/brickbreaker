@@ -6,7 +6,7 @@ import 'package:brick_breaker/game/components/paddle.dart';
 
 enum PowerUpType { expandPaddle, multiBall, extraLife }
 
-class PowerUp extends CircleComponent with CollisionCallbacks, HasGameRef<BrickBreakerGame> {
+class PowerUp extends CircleComponent with CollisionCallbacks, HasGameReference<BrickBreakerGame> {
   final PowerUpType type;
   
   PowerUp({
@@ -43,7 +43,7 @@ class PowerUp extends CircleComponent with CollisionCallbacks, HasGameRef<BrickB
     // Fall down
     position.y += 150 * dt;
 
-    if (position.y > gameRef.size.y) {
+    if (position.y > game.size.y) {
       removeFromParent();
     }
   }
@@ -54,7 +54,7 @@ class PowerUp extends CircleComponent with CollisionCallbacks, HasGameRef<BrickB
 
     if (other is Paddle) {
       removeFromParent();
-      gameRef.applyPowerUp(type);
+      game.applyPowerUp(type);
     }
   }
 }

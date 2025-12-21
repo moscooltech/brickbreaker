@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/screens/level_selection_screen.dart';
-import 'package:brick_breaker/utils/assets.dart';
+
 import 'package:brick_breaker/screens/settings_screen.dart';
 
 class MainMenuScreen extends StatelessWidget {
