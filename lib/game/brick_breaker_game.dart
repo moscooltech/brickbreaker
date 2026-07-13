@@ -1,7 +1,8 @@
 import 'dart:async';
+import 'dart:math';
+
 import 'package:flame/game.dart';
 import 'package:flame/components.dart';
-import 'package:flame/events.dart';
 import 'package:flame/collisions.dart';
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/game/components/ball.dart';
@@ -9,25 +10,24 @@ import 'package:brick_breaker/game/components/brick.dart';
 import 'package:brick_breaker/game/components/paddle.dart';
 import 'package:brick_breaker/models/level_data.dart';
 import 'package:brick_breaker/game/components/power_up.dart';
-import 'dart:math';
 
 class BrickBreakerGame extends FlameGame with HasCollisionDetection {
   final LevelData level;
-  
+
   BrickBreakerGame({required this.level});
-  
+
   late Paddle paddle;
   late Ball ball;
-  
+
   final ValueNotifier<int> score = ValueNotifier(0);
   final ValueNotifier<int> lives = ValueNotifier(3);
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
-    
+
     camera.viewfinder.anchor = Anchor.topLeft;
-    
+
     startGame();
   }
 
@@ -59,7 +59,7 @@ class BrickBreakerGame extends FlameGame with HasCollisionDetection {
 
       BrickType type = BrickType.normal;
       int hp = 1;
-      
+
       if (typeIndex == 2) {
         type = BrickType.strong;
         hp = 2;
@@ -89,7 +89,9 @@ class BrickBreakerGame extends FlameGame with HasCollisionDetection {
   }
 
   void checkLevelCompletion() {
-    final bricks = children.whereType<Brick>().where((b) => b.type != BrickType.indestructible);
+    final bricks = children
+        .whereType<Brick>()
+        .where((b) => b.type != BrickType.indestructible);
     if (bricks.isEmpty) {
       overlays.add('Victory');
       pauseEngine();

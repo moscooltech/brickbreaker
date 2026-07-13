@@ -4,14 +4,14 @@ import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
 import 'package:brick_breaker/game/brick_breaker_game.dart';
 
-class Paddle extends PositionComponent with DragCallbacks, HasGameReference<BrickBreakerGame>, CollisionCallbacks {
-  late final RectangleHitbox hitbox;
-  
-  Paddle({required Vector2 position}) : super(
-    position: position,
-    size: Vector2(100, 20),
-    anchor: Anchor.center,
-  );
+class Paddle extends PositionComponent
+    with DragCallbacks, HasGameReference<BrickBreakerGame>, CollisionCallbacks {
+  Paddle({required Vector2 position})
+    : super(
+        position: position,
+        size: Vector2(100, 20),
+        anchor: Anchor.center,
+      );
 
   @override
   Future<void> onLoad() async {
@@ -32,10 +32,12 @@ class Paddle extends PositionComponent with DragCallbacks, HasGameReference<Bric
   void onDragUpdate(DragUpdateEvent event) {
     // Move paddle with drag
     position.x += event.localDelta.x;
-    
+
     // Clamp to screen bounds
     // Assuming game width is fixed or we use gameRef.size
     final halfWidth = size.x / 2;
-    position.x = position.x.clamp(halfWidth, game.size.x - halfWidth);
+    position.x = position.x
+        .clamp(halfWidth, game.size.x - halfWidth)
+        .toDouble();
   }
 }
