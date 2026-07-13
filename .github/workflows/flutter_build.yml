@@ -25,14 +25,17 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Create Platform Folders
-        run: flutter create . --org com.example --project-name brick_breaker
+      - name: Create Android Platform Folder
+        run: flutter create --platforms=android --no-pub --org com.example --project-name brick_breaker .
 
       - name: Install Dependencies
         run: flutter pub get
 
       - name: Analyze
         run: flutter analyze
+
+      - name: Test
+        run: flutter test
 
       - name: Build APK
         run: flutter build apk --release
